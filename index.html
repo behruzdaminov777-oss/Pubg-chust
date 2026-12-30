@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>PUBG SHOP</title>
+<script src="config.js"></script>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--a:#f5a623;--a2:#c56a00;--bg:#0f1115;--card:#1a1e26;--line:#2c323e;--tx:#eef0f4;--mu:#8e97a8;--sky:#3a2a12}
+body.night{--a:#4fc3f7;--a2:#1565c0;--sky:#0d2340}
+body.jungle{--a:#8bd450;--a2:#3b7a1e;--sky:#16300f}
+body.crimson{--a:#ff5a5f;--a2:#a3121a;--sky:#3a0d12}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--tx);padding-bottom:90px}
+.hero{position:relative;overflow:hidden;padding:16px;background:linear-gradient(180deg,var(--sky),var(--bg))}
+.hero>svg{position:absolute;inset:0;width:100%;height:100%}
+.hero>div{position:relative}
+h1{margin:0;font-size:22px;font-weight:900;letter-spacing:2px;text-transform:uppercase}
+.sub{color:var(--mu);font-size:12px;margin-top:2px}
+.bal{display:flex;justify-content:space-between;align-items:center;margin-top:44px;background:#0008;border:1px solid var(--line);border-left:4px solid var(--a);border-radius:12px;padding:10px 12px}
+.bal b{font-size:20px;color:var(--a);display:block}.bal small{color:var(--mu)}
+main{padding:0 12px}
+h2{font-size:17px;text-transform:uppercase;letter-spacing:1px;margin:16px 0 10px}
+h3{font-size:13px;color:var(--mu);margin:12px 0 2px;font-weight:600}
+button{font:inherit;cursor:pointer;color:inherit}button:disabled{opacity:.5}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:linear-gradient(160deg,var(--card),#12151b);border:1px solid var(--line);border-radius:14px;padding:16px 8px;text-align:center;font-weight:700;border-bottom:3px solid var(--a2)}
+.tile span{display:block;font-size:30px;margin-bottom:6px}
+.item{text-align:left;padding:0;overflow:hidden;display:flex;flex-direction:column}
+.item img{width:100%;aspect-ratio:1;object-fit:cover}
+.item .ph{aspect-ratio:2/1;display:flex;align-items:center;justify-content:center;font-size:38px;background:#12151b}
+.item div.t{padding:8px 10px}.price{color:var(--a);font-weight:800}
+.btn{display:block;width:100%;border:0;border-radius:12px;padding:14px;margin:8px 0;background:linear-gradient(180deg,var(--a),var(--a2));color:#0b0b0b;font-weight:800;text-transform:uppercase}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 12px;font-size:14px}
+.chip.on{border-color:var(--a);color:var(--a)}.red{color:#ff7b7b}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+input,textarea,select{width:100%;padding:12px;margin:4px 0;border:1px solid var(--line);border-radius:10px;background:#11141a;color:var(--tx);font:16px system-ui}
+textarea{min-height:100px}label.ck{display:flex;gap:8px;align-items:center;margin:8px 0}label.ck input{width:auto}
+.info{color:var(--mu);font-size:13px;white-space:pre-line;margin:6px 0;word-break:break-word}
+.gal{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory}.gal img{width:100%;flex:none;scroll-snap-align:center;border-radius:12px;max-height:340px;object-fit:contain;background:#000}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px}.th{width:92px}.th img{width:92px;height:92px;object-fit:cover;border-radius:8px}.th div{display:flex}.th button{flex:1;border:0;background:var(--line);padding:6px 0}
+.st{display:inline-block;border-radius:20px;padding:3px 10px;font-size:12px;font-weight:700;background:#4a3a0a;color:#ffd35a}
+.st.ok{background:#12391c;color:#6ee08a}.st.no{background:#3f1216;color:#ff8a8a}
+.num{font-size:22px;font-weight:800;letter-spacing:1px;margin:6px 0}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:#141821;border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:5}
+nav button{flex:1;border:0;background:none;color:var(--mu);font-size:11px}nav button span{display:block;font-size:20px}nav button.on{color:var(--a);font-weight:700}
+#toast{position:fixed;left:16px;right:16px;bottom:100px;background:#fff;color:#111;border-radius:12px;padding:12px;text-align:center;z-index:9;display:none;font-weight:600}
+#gate{position:fixed;inset:0;background:var(--bg);z-index:8;display:none;padding:40px 16px;text-align:center;overflow:auto}
+</style>
+</head>
+<body>
+<header class="hero">
+<svg viewBox="0 0 400 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<g style="stroke:var(--a)" fill="none" opacity=".22"><circle cx="330" cy="62" r="44"/><circle cx="330" cy="62" r="26"/><path d="M330 6V44M330 80V118M274 62H312M348 62H386"/></g>
+<g opacity=".55"><path d="M205 40q35-34 70 0z" style="fill:var(--a2)"/><path d="M207 40l27 32M273 40l-27 32M240 40v32" style="stroke:var(--a)" fill="none"/><rect x="227" y="72" width="26" height="20" rx="2" style="fill:var(--a)"/><path d="M227 82h26M240 72v20" stroke="#000" opacity=".5"/></g>
+<path d="M0 180V135l60-30 45 28 70-40 75 45 60-25 90 30v37z" fill="#000" opacity=".45"/>
+</svg>
+<div><h1 id="hname">PUBG SHOP</h1><div class="sub" id="hsub"></div>
+<div class="bal"><div><small>Balans</small><b id="hbal">—</b></div><button class="chip on" id="hadd" type="button">＋ To‘ldirish</button></div></div>
+</header>
+<main id="main"></main>
+<nav id="nav"></nav>
+<div id="gate"></div>
+<div id="toast"></div>
+<script>
+const tg=window.Telegram&&Telegram.WebApp;if(tg){tg.expand&&tg.expand()}
+const $=s=>document.querySelector(s),som=n=>Number(n).toLocaleString('ru-RU')+' so‘m';
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const btn=(c,x,f)=>{const b=el('button',c,x);b.type='button';b.onclick=f;return b};
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const rand=()=>Date.now()+'-'+Math.random().toString(36).slice(2);
+const open_=u=>tg&&tg.openTelegramLink&&u.startsWith('https://t.me/')?tg.openTelegramLink(u):window.open(u);
+const REF=new URLSearchParams(location.search).get('ref')||'';
+let me=null,shop=store.get('shop',{name:'PUBG SHOP',subtitle:'',theme:'desert',open:true,sections:[]}),items=store.get('items',[]);
+let route=['home'],tT;
+const THEMES=[['desert','🏜 Cho‘l'],['night','🌌 Tun'],['jungle','🌴 Jungli'],['crimson','🔥 Qizil zona']];
+function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(tT);tT=setTimeout(()=>e.style.display='none',3500)}
+async function api(data){
+  if(!window.API_URL)throw new Error('Tizim hali ulanmagan.');
+  if(!tg||!tg.initData)throw new Error('Ilovani Telegram bot orqali oching.');
+  let r;try{r=await(await fetch(window.API_URL,{method:'POST',body:JSON.stringify({...data,ref:REF,initData:tg.initData})})).json()}
+  catch(e){throw new Error('Aloqa xatosi. Qayta urinib ko‘ring.')}
+  if(!r.ok)throw new Error(r.error);
+  if(r.url)return r.url;
+  apply(r);return r;
+}
+function apply(r){
+  if(r.shop){shop=r.shop;store.set('shop',shop)}
+  if(r.items){items=r.items;store.set('items',items.filter(i=>!i.hidden))}
+  if(r.me)me=r.me;
+  chrome();gate();
+}
+async function run(b,data,done){if(b)b.disabled=true;try{await api(data);done&&done()}catch(e){toast(e.message)}if(b)b.disabled=false}
+function chrome(){
+  document.body.className=store.get('theme','')||shop.theme;
+  $('#hname').textContent=shop.name;$('#hsub').textContent=shop.subtitle;document.title=shop.name;
+  $('#hbal').textContent=me?som(me.balance):'—';
+  const tabs=[['home','🎮','Do‘kon'],['orders','📦','Buyurtmalar'],['ref','👥','Taklif'],['profile','👤','Profil']];
+  if(me&&me.admin)tabs.push(['admin','⚙️','Admin']);
+  $('#nav').replaceChildren(...tabs.map(([id,i,l])=>{const b=btn(route[0]===id?'on':'',null,()=>{go(id);if(tg&&tg.initData)api({action:'me'}).then(()=>{if(route.length===1&&route[0]===id)draw()}).catch(e=>toast(e.message))});b.dataset.tab=id;b.append(el('span','',i),l);return b}));
+}
+function gate(){
+  const g=$('#gate'),need=me&&me.need||[];g.style.display=need.length?'block':'none';if(!need.length)return;
+  g.replaceChildren(el('h2','','Obuna bo‘ling'),el('p','info','Davom etish uchun kanallarga obuna bo‘ling'+(shop.welcomeBonus?' va '+som(shop.welcomeBonus)+' bonus oling':'')+':'),
+    ...need.map(c=>btn('btn','📢 '+c.title,()=>open_(c.url))),
+    btn('chip','✅ Tekshirish',e=>run(e.target,{action:'me'},()=>{if(me.need.length)toast('Hali obuna bo‘lmadingiz.');else draw()})));
+}
+function go(...r){route=r;chrome();draw();window.scrollTo(0,0)}
+const show=(...n)=>$('#main').replaceChildren(...n.filter(Boolean));
+const back=(...to)=>btn('chip','← Orqaga',()=>go(...to));
+const field=(box,label,node)=>{box.append(el('h3','',label),node);return node};
+const input=(v,type,hint)=>{const i=el(type==='area'?'textarea':'input');if(type!=='area')i.type=type||'text';i.value=v??'';if(hint)i.placeholder=hint;return i};
+const check=(box,label,v)=>{const l=el('label','ck'),i=el('input');i.type='checkbox';i.checked=!!v;l.append(i,label);box.append(l);return i};
+const img=src=>{const i=el('img');i.loading='lazy';i.alt='';i.src=src;i.onerror=()=>{const m=/thumbnail\?id=([\w-]+)/.exec(i.src);if(m)i.src='https://lh3.googleusercontent.com/d/'+m[1]+'=w1000'};return i};
+const shrink=file=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>{const k=Math.min(1,1100/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.78).split(',')[1])};i.onerror=()=>no(new Error('Rasmni o‘qib bo‘lmadi.'));i.src=URL.createObjectURL(file)});
+const status=s=>el('span','st'+(s==='Bajarildi'?' ok':s==='Rad etildi'?' no':''),s);
+function draw(){({home,section,product,topup,orders,ref,profile,admin})[route[0]](...route.slice(1))}
+$('#hadd').onclick=()=>go('topup');
+
+// ---------- Do'kon ----------
+function home(){
+  const g=el('div','grid');
+  shop.sections.filter(s=>!s.hidden).forEach(s=>{const b=btn('tile',null,()=>go('section',s.id));b.append(el('span','',s.icon),s.name);g.append(b)});
+  show(shop.open?null:el('div','card','⏸ Do‘kon vaqtincha yopiq.'),el('h2','','Bo‘limlar'),g,
+    shop.contact?btn('btn','💬 Yordam',()=>open_(shop.contact)):null);
+}
+function section(id){
+  const s=shop.sections.find(x=>x.id===id);if(!s)return go('home');
+  const list=items.filter(i=>i.section===id&&!i.hidden),g=el('div','grid');
+  list.forEach(i=>{const b=btn('tile item',null,()=>go('product',i.id)),t=el('div','t');
+    t.append(el('div','',i.name),el('div','price',som(i.price)));b.append(i.imgs[0]?img(i.imgs[0]):el('div','ph',s.icon),t);g.append(b)});
+  show(back('home'),el('h2','',s.icon+' '+s.name),s.desc?el('p','info',s.desc):null,list.length?g:el('div','card','Tez orada qo‘shiladi.'));
+}
+function cardBox(){
+  const c=el('div','card'),n=el('div','num',me&&me.card||'Karta kiritilmagan');
+  c.append(el('p','info','Shu kartaga o‘tkazing:'),n,el('div','',me&&me.cardName||''),
+    btn('chip','Nusxalash',()=>navigator.clipboard&&navigator.clipboard.writeText(n.textContent.replace(/ /g,'')).then(()=>toast('✓ Nusxalandi'))));
+  return c;
+}
+async function send(b,data,file){
+  b.disabled=true;toast('Yuborilmoqda...');
+  try{if(file)data.receipt=await shrink(file);await api(data);go('orders');toast('✓ Yuborildi. Admin tekshiradi.')}
+  catch(e){toast(e.message);b.disabled=false}
+}
+function product(id){
+  const i=items.find(x=>x.id===id);if(!i)return go('home');
+  const s=shop.sections.find(x=>x.id===i.section);
+  const head=el('div','card');
+  if(i.imgs.length){const g=el('div','gal');g.append(...i.imgs.map(img));head.append(g)}
+  head.append(el('h2','',i.name),el('div','price num',som(i.price)),el('p','info',i.desc));
+  if(!me)return show(back('section',i.section),head,el('div','card',tg&&tg.initData?'Yuklanmoqda...':'Xarid uchun ilovani Telegram bot orqali oching.'));
+  const f=el('div','card'),saved=store.get('targets',{}),nonce=rand();
+  const target=s.field?field(f,s.field,input(saved[s.field],'text',s.field)):null;
+  let pay=me.balance>=i.price?'balance':'card';
+  const row=el('div','row'),box=el('div'),file=input('','file');file.accept='image/*';
+  const paint=()=>{row.replaceChildren(btn('chip'+(pay==='balance'?' on':''),'💰 Balansdan',()=>{pay='balance';paint()}),btn('chip'+(pay==='card'?' on':''),'💳 Karta orqali',()=>{pay='card';paint()}));
+    if(pay==='card'){box.replaceChildren(cardBox(),el('p','info','To‘lov chekining rasmi:'),file)}
+    else box.replaceChildren(el('p','info','Balansingiz: '+som(me.balance)+(me.balance<i.price?' (yetarli emas)':'')))};
+  paint();
+  const buy=btn('btn','Buyurtma berish',()=>{
+    const t=target?target.value.trim():'';
+    if(target&&!t)return toast(s.field+' ni yozing.');
+    if(pay==='card'&&!file.files[0])return toast('Chek rasmini tanlang.');
+    if(pay==='balance'&&!confirm(i.name+' — '+som(i.price)+' balansdan yechilsinmi?'))return;
+    if(target){saved[s.field]=t;store.set('targets',saved)}
+    send(buy,{action:'order',itemId:i.id,sum:i.price,target:t,pay,nonce},pay==='card'?file.files[0]:null);
+  });
+  f.append(el('h3','','To‘lov usuli'),row,box,buy);
+  show(back('section',i.section),head,f);
+}
+function topup(){
+  if(!me)return show(back('home'),el('div','card','Ilovani Telegram bot orqali oching.'));
+  const f=el('div','card'),nonce=rand(),sum=input('','number',String(shop.minTopup));sum.inputMode='numeric';
+  field(f,'Summa (kamida '+som(shop.minTopup)+')',sum);
+  const q=el('div','row');[10000,25000,50000,100000].forEach(v=>q.append(btn('chip',som(v),()=>sum.value=v)));
+  const file=input('','file');file.accept='image/*';
+  const b=btn('btn','Chekni yuborish',()=>{if(!(Number(sum.value)>=shop.minTopup))return toast('Summani yozing.');if(!file.files[0])return toast('Chek rasmini tanlang.');send(b,{action:'topup',sum:Number(sum.value),nonce},file.files[0])});
+  f.append(q,cardBox(),el('p','info','To‘lov chekining rasmi:'),file,b);
+  show(back('home'),el('h2','','Balans to‘ldirish'),f);
+}
+function orderCard(o){const c=el('div','card');c.append(el('b','',o.title),el('div','info',o.id+(o.target?' · '+o.target:'')),el('div','price',som(o.sum)),status(o.status));return c}
+function orders(){
+  show(el('h2','','Buyurtmalarim'),...(me&&me.orders.length?me.orders.map(orderCard):[el('div','card','Hozircha buyurtma yo‘q.')]));
+}
+function ref(){
+  if(!me)return show(el('div','card','Ilovani Telegram bot orqali oching.'));
+  const link='https://t.me/'+me.bot+'?startapp=ref'+me.id,c=el('div','card');
+  c.append(el('p','info',(shop.refJoin?'Har bir yangi do‘st uchun: '+som(shop.refJoin)+'\n':'')+(shop.refBuy?'Do‘stingiz birinchi xaridini qilganda: '+som(shop.refBuy):'')),el('p','info',link),
+    btn('btn','📨 Do‘stlarga ulashish',()=>open_('https://t.me/share/url?url='+encodeURIComponent(link)+'&text='+encodeURIComponent('🎮 '+shop.name+' — UC va Stars do‘koni'))),
+    btn('chip','Havolani nusxalash',()=>navigator.clipboard&&navigator.clipboard.writeText(link).then(()=>toast('✓ Nusxalandi'))));
+  const g=el('div','grid');[['Chaqirilganlar',me.refCount],['Ishlangan',som(me.earned)]].forEach(([a,b])=>{const d=el('div','card');d.append(el('div','info',a),el('div','price num',b));g.append(d)});
+  show(el('h2','','Do‘st chaqiring'),g,c);
+}
+function profile(){
+  const c=el('div','card');
+  if(me)c.append(el('h2','',me.name),el('div','info','ID: '+me.id),el('div','price num',som(me.balance)));else c.append(el('div','','Profil uchun ilovani bot orqali oching.'));
+  const set=el('div','card'),saved=store.get('targets',{});
+  field(set,'Profil foni',el('div','row')).append(...THEMES.map(([id,l])=>btn('chip'+((store.get('theme','')||shop.theme)===id?' on':''),l,()=>{store.set('theme',id);chrome();profile()})));
+  const names=[...new Set(shop.sections.map(s=>s.field).filter(Boolean))];
+  const inputs=names.map(n=>[n,field(set,n,input(saved[n]))]);
+  set.append(btn('btn','💾 Saqlash',()=>{inputs.forEach(([n,i])=>saved[n]=i.value.trim());store.set('targets',saved);toast('✓ Saqlandi')}));
+  show(el('h2','','Profil'),c,me?btn('btn','＋ Balans to‘ldirish',()=>go('topup')):null,el('h2','','Sozlamalar'),set,shop.contact?btn('btn','💬 Yordam',()=>open_(shop.contact)):null);
+}
+
+// ---------- Admin ----------
+function admin(page,arg){
+  if(!me||!me.admin)return go('home');
+  const top=t=>[back('admin'),el('h2','',t)];
+  const save=(c,data,msg)=>c.append(btn('btn','💾 Saqlash',e=>run(e.target,{action:'settings',settings:data()},()=>toast(msg||'✓ Saqlandi'))));
+  if(!page){
+    const g=el('div','grid');
+    const t=[['queue','🔔','So‘rovlar'+(me.stats.waiting?' ('+me.stats.waiting+')':'')],['items','🛒','Narsalar'],['sections','🗂','Bo‘limlar'],['look','🎨','Ko‘rinish'],['welcome','👋','Start matni'],['channels','📢','Majburiy obuna'],['broadcast','📨','Xabar yuborish'],['stats','📊','Statistika']];
+    if(me.owner)t.push(['money','💳','Karta va bonus'],['balance','💰','Balans berish'],['admins','🛡','Adminlar']);
+    t.forEach(([id,i,l])=>{const b=btn('tile',null,()=>go('admin',id));b.append(el('span','',i),l);g.append(b)});
+    return show(el('h2','','Admin panel'),g);
+  }
+  if(page==='queue'){
+    const card=o=>{const c=orderCard(o);c.append(el('div','info',o.name+' · ID '+o.userId+' · '+(o.pay==='card'?'karta':'balans')));
+      if(o.status==='Tekshirilmoqda'){const note=input('','text','Mijozga izoh (ixtiyoriy)');
+        const act=st=>e=>{if(confirm(o.id+': '+st+'?'))run(e.target,{action:'status',id:o.id,status:st,note:note.value},()=>go('admin','queue'))};
+        c.append(note,o.pay==='card'?btn('chip','🧾 Chekni botga yuborish',e=>run(e.target,{action:'receipt',id:o.id},()=>toast('Chek botga yuborildi'))):'',btn('btn','✅ Bajarildi',act('Bajarildi')),btn('chip red','❌ Rad etish',act('Rad etildi')))}
+      return c};
+    return show(...top('So‘rovlar'),btn('chip','🔄 Yangilash',e=>run(e.target,{action:'me'},()=>go('admin','queue'))),
+      ...(me.queue.length?me.queue.map(card):[el('div','card','Yangi so‘rov yo‘q.')]),el('h2','','Tarix'),...me.history.map(card));
+  }
+  if(page==='items'){
+    return show(...top('Narsalar'),btn('btn','＋ Yangi narsa',()=>go('admin','item')),
+      ...shop.sections.map(s=>{const c=el('div','card');c.append(el('b','',s.icon+' '+s.name));
+        items.filter(i=>i.section===s.id).forEach(i=>{const r=el('div','row');r.append(btn('chip',i.name+' · '+som(i.price)+(i.hidden?' · yashirin':''),()=>go('admin','item',i.id)),
+          btn('chip red','🗑',e=>{if(confirm(i.name+' o‘chirilsinmi?'))run(e.target,{action:'delItem',id:i.id},()=>go('admin','items'))}));c.append(r)});return c}));
+  }
+  if(page==='item')return itemForm(items.find(i=>i.id===arg));
+  if(page==='sections'){
+    const c=el('div'),list=shop.sections.map(s=>({...s}));
+    const paint=()=>c.replaceChildren(...list.map((s,n)=>{const d=el('div','card');
+      const bind=(k,label,type)=>{const i=field(d,label,input(s[k],type));i.oninput=()=>s[k]=i.value};
+      bind('name','Nomi');bind('icon','Belgi (emoji)');bind('desc','Izoh','area');bind('field','Mijozdan so‘raladigan ma’lumot (bo‘sh bo‘lsa so‘ralmaydi)');
+      const h=check(d,'Yashirilgan',s.hidden);h.onchange=()=>s.hidden=h.checked;
+      const r=el('div','row');const swap=m=>{[list[n],list[m]]=[list[m],list[n]];paint()};
+      const up=btn('chip','▲',()=>swap(n-1)),dn=btn('chip','▼',()=>swap(n+1));up.disabled=!n;dn.disabled=n===list.length-1;
+      r.append(up,dn,btn('chip red','🗑 Olib tashlash',()=>{if(confirm(s.name+' bo‘limi olib tashlansinmi?')){list.splice(n,1);paint()}}));d.append(r);return d}));
+    paint();
+    return show(...top('Bo‘limlar'),c,btn('chip','＋ Yangi bo‘lim',()=>{list.push({id:'s'+Date.now(),icon:'🎮',name:'',desc:'',field:'',hidden:false});paint()}),
+      btn('btn','💾 Saqlash',e=>run(e.target,{action:'sections',sections:list},()=>toast('✓ Saqlandi'))));
+  }
+  const c=el('div','card');
+  if(page==='look'){
+    const n=field(c,'Do‘kon nomi',input(shop.name)),s=field(c,'Qisqa yozuv',input(shop.subtitle)),th=field(c,'Asosiy fon',el('select'));
+    THEMES.forEach(([id,l])=>th.append(new Option(l,id)));th.value=shop.theme;
+    const k=field(c,'Yordam uchun (@username)',input(shop.contact.replace('https://t.me/','@'))),o=check(c,'Do‘kon ochiq',shop.open);
+    save(c,()=>({name:n.value,subtitle:s.value,theme:th.value,contact:k.value,open:o.checked}));
+    return show(...top('Ko‘rinish'),c);
+  }
+  if(page==='welcome'){
+    const w=field(c,'/start matni ({ism} = mijoz ismi)',input(me.conf.welcome,'area'));
+    const links=field(c,'Matn ostidagi havola tugmalari',el('div'));
+    const add=l=>{const r=el('div','card'),t=input(l&&l.text,'text','Tugma nomi'),u=input(l&&l.url,'text','https://... yoki @username');r.append(t,u,btn('chip red','Olib tashlash',()=>r.remove()));r.get=()=>({text:t.value,url:u.value});links.append(r)};
+    me.conf.links.forEach(add);c.append(btn('chip','＋ Havola',()=>add()),el('p','info','Start javobi botni_ulash ishga tushirilgandan keyin ishlaydi.'));
+    save(c,()=>({welcome:w.value,links:[...links.children].map(x=>x.get())}));
+    return show(...top('Start matni'),c);
+  }
+  if(page==='channels'){
+    c.append(el('p','info','Botni kanalga admin qiling, keyin @username ni qo‘shing.'));
+    me.conf.channels.forEach(ch=>{const r=el('div','row');r.append(el('span','',ch.title),btn('chip red','O‘chirish',e=>run(e.target,{action:'channel',remove:ch.id},()=>go('admin','channels'))));c.append(r)});
+    const i=field(c,'Yangi kanal',input('','text','@kanal'));
+    c.append(btn('btn','＋ Qo‘shish',e=>run(e.target,{action:'channel',channel:i.value},()=>go('admin','channels'))));
+    return show(...top('Majburiy obuna'),c);
+  }
+  if(page==='money'){
+    const k=field(c,'Karta raqami',input(me.card)),kn=field(c,'Karta egasi',input(me.cardName));
+    const w=field(c,'Obuna bo‘lganlik uchun bonus (0 = o‘chirilgan)',input(shop.welcomeBonus,'number')),j=field(c,'Yangi do‘st uchun',input(shop.refJoin,'number')),b=field(c,'Do‘st birinchi xarid qilganda',input(shop.refBuy,'number')),m=field(c,'Eng kam to‘ldirish summasi',input(shop.minTopup,'number'));
+    save(c,()=>({card:k.value,cardName:kn.value,welcomeBonus:w.value,refJoin:j.value,refBuy:b.value,minTopup:m.value}));
+    return show(...top('Karta va bonus'),c);
+  }
+  if(page==='balance'){
+    const i=field(c,'Mijoz ID (profilida ko‘rinadi)',input('','number')),s=field(c,'Summa (ayirish uchun minus)',input('','number'));
+    c.append(btn('btn','Bajarish',e=>{if(confirm(i.value+': '+s.value+' so‘m?'))run(e.target,{action:'balance',id:i.value,sum:Number(s.value)},()=>{toast('✓ Bajarildi');s.value=''})}));
+    return show(...top('Balans berish'),c);
+  }
+  if(page==='admins'){
+    me.conf.admins.forEach(a=>{const r=el('div','row');r.append(el('span','',a.name+' · '+a.id),btn('chip red','O‘chirish',e=>run(e.target,{action:'admin',remove:a.id},()=>go('admin','admins'))));c.append(r)});
+    const n=field(c,'Ismi',input('')),i=field(c,'Telegram ID',input('','number'));
+    c.append(btn('btn','＋ Admin qo‘shish',e=>run(e.target,{action:'admin',id:i.value,name:n.value},()=>go('admin','admins'))));
+    return show(...top('Adminlar'),c);
+  }
+  if(page==='broadcast'){
+    const t=field(c,'Ilovaga kirgan hamma foydalanuvchiga xabar',input('','area'));
+    c.append(btn('btn','📨 Yuborish',e=>{if(t.value.trim()&&confirm(me.stats.users+' kishiga yuborilsinmi?'))run(e.target,{action:'broadcast',text:t.value},()=>{toast('✓ Yuborilmoqda');t.value=''})}));
+    return show(...top('Xabar yuborish'),c);
+  }
+  if(page==='stats'){
+    const s=me.stats,g=el('div','grid');
+    [['Foydalanuvchilar',s.users],['Bugun qo‘shildi',s.today],['Jami so‘rovlar',s.orders],['Kutmoqda',s.waiting],['Sotuv',som(s.sales)],['To‘ldirishlar',som(s.topups)],['Balanslardagi pul',som(s.balances)]].forEach(([a,b])=>{const d=el('div','card');d.append(el('div','info',a),el('div','price',b));g.append(d)});
+    return show(...top('Statistika'),g);
+  }
+}
+function itemForm(p){
+  const f=el('div','card'),sec=field(f,'Bo‘lim',el('select'));shop.sections.forEach(s=>sec.append(new Option(s.icon+' '+s.name,s.id)));if(p)sec.value=p.section;
+  const name=field(f,'Nomi',input(p&&p.name,'text','660 UC')),price=field(f,'Narxi (so‘m)',input(p&&p.price,'number')),desc=field(f,'Izoh',input(p&&p.desc,'area'));
+  const list=(p?p.imgs:[]).map(url=>({url})),box=field(f,'Rasmlar (6 tagacha, birinchisi asosiy)',el('div','thumbs')),file=input('','file');file.accept='image/*';file.multiple=true;f.append(file);
+  const paint=()=>box.replaceChildren(...list.map((x,n)=>{const t=el('div','th'),bar=el('div');const l=btn('','◀',()=>{[list[n],list[n-1]]=[list[n-1],list[n]];paint()});l.disabled=!n;bar.append(l,btn('','✕',()=>{list.splice(n,1);paint()}));t.append(img(x.url||x.preview),bar);return t}));
+  file.onchange=()=>{[...file.files].slice(0,6-list.length).forEach(x=>list.push({file:x,preview:URL.createObjectURL(x)}));file.value='';paint()};paint();
+  const once=check(f,'Yakka tovar (masalan akkaunt): sotilgach yashirilsin',p&&p.once),hidden=check(f,'Yashirilgan',p&&p.hidden);
+  const id=p?p.id:'i'+Date.now();
+  const b=btn('btn','💾 Saqlash',async()=>{
+    if(!name.value.trim()||!(Number(price.value)>0))return toast('Nom va narxni yozing.');
+    b.disabled=true;
+    try{for(const x of list)if(!x.url){toast('Rasm yuklanmoqda...');x.url=await api({action:'image',data:await shrink(x.file)})}
+      await api({action:'item',item:{id,section:sec.value,name:name.value,price:Number(price.value),desc:desc.value,imgs:list.map(x=>x.url),once:once.checked,hidden:hidden.checked}});
+      go('admin','items');toast('✓ Saqlandi')}
+    catch(e){toast(e.message);b.disabled=false}
+  });
+  f.append(b);show(back('admin','items'),el('h2','',p?'Tahrirlash':'Yangi narsa'),f);
+}
+
+// ---------- Boshlash ----------
+chrome();draw();
+if(window.API_URL){
+  const p=tg&&tg.initData?api({action:'me'}):fetch(window.API_URL).then(r=>r.json()).then(r=>{if(r.ok)apply(r)});
+  p.then(()=>{if(route.length===1)draw()}).catch(e=>toast(e.message));
+}
+</script>
+</body>
+</html>
